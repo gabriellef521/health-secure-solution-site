@@ -1,6 +1,17 @@
 // Health Secure Solution — site scripts
 document.addEventListener('DOMContentLoaded', function () {
 
+  /* Sticky call / text bar for phones (hidden on desktop by CSS) */
+  if (!document.querySelector('.mobile-cta') && document.getElementById('quote-modal')) {
+    var bar = document.createElement('div');
+    bar.className = 'mobile-cta';
+    bar.setAttribute('aria-label', 'Contact Gaby');
+    bar.innerHTML = '<a href="tel:6032335480">Call</a>' +
+      '<a href="sms:+16032335480">Text</a>' +
+      '<a href="#" class="mobile-cta__primary" data-open-quote>Free Quote</a>';
+    document.body.appendChild(bar);
+  }
+
   /* Mobile nav toggle */
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
