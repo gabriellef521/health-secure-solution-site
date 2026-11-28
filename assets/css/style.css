@@ -760,3 +760,30 @@ textarea { resize: vertical; min-height: 130px; }
 @media (max-width: 720px) {
   .blog-grid { grid-template-columns: 1fr; }
 }
+
+
+/* How it works steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
+.step { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: 0 6px 22px rgba(0,0,0,0.06); text-align: left; }
+.step__num { width: 40px; height: 40px; border-radius: 50%; background: var(--olive); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; margin-bottom: 14px; }
+.step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.step p { margin-bottom: 0; font-size: 0.95rem; }
+.cta-band__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .cta-band__actions { justify-content: center; } }
+
+/* Sticky call / text bar (phones) */
+.mobile-cta { display: none; }
+@media (max-width: 860px) {
+  .mobile-cta {
+    display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,0.97); box-shadow: 0 -4px 18px rgba(0,0,0,0.12);
+  }
+  .mobile-cta a {
+    flex: 1; text-align: center; padding: 13px 8px; border-radius: 999px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 2px solid var(--olive);
+    color: var(--olive); background: var(--white);
+  }
+  .mobile-cta a.mobile-cta__primary { background: var(--olive); color: var(--white); }
+  body { padding-bottom: 72px; }
+}
