@@ -787,3 +787,18 @@ textarea { resize: vertical; min-height: 130px; }
   .mobile-cta a.mobile-cta__primary { background: var(--olive); color: var(--white); }
   body { padding-bottom: 72px; }
 }
+
+/* Open enrollment deadline banner (added by main.js) */
+.deadline-banner {
+  background: #fff3c4;
+  color: #4a3b00;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 9px 16px;
+}
+.deadline-banner a { color: inherit; text-decoration: underline; font-weight: 700; }
+@media (max-width: 860px) {
+  .deadline-banner { font-size: 0.85rem; padding: 8px 12px; }
+}
