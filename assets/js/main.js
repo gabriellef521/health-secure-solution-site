@@ -1,6 +1,28 @@
 // Health Secure Solution — site scripts
 document.addEventListener('DOMContentLoaded', function () {
 
+  /* Open enrollment deadline banner. Shows until Dec 15, then switches to the
+     Jan 15 deadline, then goes away on its own after Jan 15, 2027. */
+  (function () {
+    var topbar = document.querySelector('.topbar');
+    if (!topbar || document.querySelector('.deadline-banner')) return;
+    var now = new Date();
+    var phaseTwoStart = new Date(2026, 11, 16);   /* Dec 16, 2026 */
+    var endDate = new Date(2027, 0, 16);          /* Jan 16, 2027 */
+    var msg;
+    if (now < phaseTwoStart) {
+      msg = 'Enroll by <strong>December 15</strong> for coverage starting January 1. ';
+    } else if (now < endDate) {
+      msg = 'Open enrollment ends <strong>January 15</strong>. Enroll by then for coverage starting February 1. ';
+    } else {
+      return;
+    }
+    var banner = document.createElement('div');
+    banner.className = 'deadline-banner';
+    banner.innerHTML = msg + '<a href="tel:6032335480">Call</a> or <a href="sms:+16032335480">text me</a>, I\'m happy to help.';
+    topbar.parentNode.insertBefore(banner, topbar);
+  })();
+
   /* Sticky call / text bar for phones (hidden on desktop by CSS) */
   if (!document.querySelector('.mobile-cta') && document.getElementById('quote-modal')) {
     var bar = document.createElement('div');
