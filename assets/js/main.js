@@ -34,6 +34,22 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(bar);
   }
 
+  /* Keep the deadline line in the "Before Your 2027 Plan Renews" section current. */
+  (function () {
+    var els = document.querySelectorAll('[data-deadline-line]');
+    if (!els.length) return;
+    var now = new Date();
+    var text;
+    if (now < new Date(2026, 11, 16)) {
+      return; /* default text already says December 15 */
+    } else if (now < new Date(2027, 0, 16)) {
+      text = 'Open enrollment runs through January 15. Enroll by then for coverage starting February 1.';
+    } else {
+      text = 'Open enrollment has ended, but a big life change can open a Special Enrollment Period.';
+    }
+    els.forEach(function (el) { el.textContent = text; });
+  })();
+
   /* Mobile nav toggle */
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
