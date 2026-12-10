@@ -1,19 +1,29 @@
 // Health Secure Solution — site scripts
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* Open enrollment deadline banner. Shows until Dec 15, then switches to the
-     Jan 15 deadline, then goes away on its own after Jan 15, 2027. */
+  /* Open enrollment countdown banner. Counts down to Dec 15, then to Jan 15,
+     then goes away on its own after Jan 15, 2027. */
   (function () {
     var topbar = document.querySelector('.topbar');
     if (!topbar || document.querySelector('.deadline-banner')) return;
     var now = new Date();
-    var phaseTwoStart = new Date(2026, 11, 16);   /* Dec 16, 2026 */
-    var endDate = new Date(2027, 0, 16);          /* Jan 16, 2027 */
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dec15 = new Date(2026, 11, 15);
+    var jan15 = new Date(2027, 0, 15);
+    var DAY = 86400000;
+    function daysTo(d) { return Math.round((d - today) / DAY); }
+    function countdown(n, startText) {
+      var lead;
+      if (n <= 0) { lead = '<span class="deadline-banner__count">LAST DAY</span>'; }
+      else if (n === 1) { lead = '<span class="deadline-banner__count">1 DAY LEFT</span>'; }
+      else { lead = '<span class="deadline-banner__count">' + n + ' DAYS LEFT</span>'; }
+      return lead + ' to enroll for coverage starting <strong>' + startText + '</strong>. ';
+    }
     var msg;
-    if (now < phaseTwoStart) {
-      msg = 'Enroll by <strong>December 15</strong> for coverage starting January 1. ';
-    } else if (now < endDate) {
-      msg = 'Open enrollment ends <strong>January 15</strong>. Enroll by then for coverage starting February 1. ';
+    if (today <= dec15) {
+      msg = countdown(daysTo(dec15), 'January 1');
+    } else if (today <= jan15) {
+      msg = countdown(daysTo(jan15), 'February 1');
     } else {
       return;
     }
